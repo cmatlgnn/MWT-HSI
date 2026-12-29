@@ -1,7 +1,6 @@
 # MWT-HSI
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25767101.svg)]
-(https://doi.org/10.5281/zenodo.25767101)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25767101.svg)](https://doi.org/10.5281/zenodo.25767101)
 
 Code, configuration and split masks for the paper
 
