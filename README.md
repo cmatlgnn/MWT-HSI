@@ -1,5 +1,8 @@
 # MWT-HSI
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25767101.svg)]
+(https://doi.org/10.5281/zenodo.25767101)
+
 Code, configuration and split masks for the paper
 
 > C. Atılgan, *MWT-HSI: A Training-Free Wavelet-Tucker Baseline for Hyperspectral Image Denoising under Leakage-Aware Evaluation*, Signal, Image and Video Processing (submitted).
