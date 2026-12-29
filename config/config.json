@@ -1,0 +1,160 @@
+{
+  "NOISE_SCENARIOS": {
+    "S1_G05": {
+      "gauss_sigma": 0.05,
+      "impulse": 0.0,
+      "stripe": false
+    },
+    "S1_G10": {
+      "gauss_sigma": 0.1,
+      "impulse": 0.0,
+      "stripe": false
+    },
+    "S1_G20": {
+      "gauss_sigma": 0.2,
+      "impulse": 0.0,
+      "stripe": false
+    },
+    "S2_Gauss_Imp": {
+      "gauss_sigma": 0.1,
+      "impulse": 0.2,
+      "stripe": false
+    },
+    "S3_Gauss_Str": {
+      "gauss_sigma": 0.1,
+      "impulse": 0.0,
+      "stripe": true
+    },
+    "S4_Mixed": {
+      "gauss_sigma": 0.1,
+      "impulse": 0.2,
+      "stripe": true
+    }
+  },
+  "N_NOISE_REPS": 3,
+  "RANDOM_SEED": 42,
+  "DS_INDEX": {
+    "IndianPines": 0,
+    "Salinas": 1,
+    "PaviaU": 2,
+    "Botswana": 3,
+    "Houston13": 4
+  },
+  "SC_INDEX": {
+    "S1_G05": 0,
+    "S1_G10": 1,
+    "S1_G20": 2,
+    "S2_Gauss_Imp": 3,
+    "S3_Gauss_Str": 4,
+    "S4_Mixed": 5
+  },
+  "SPATIAL_BLOCK_SIZE": 25,
+  "SPATIAL_TRAIN_FRAC": 0.1,
+  "SPATIAL_BUFFER": 4,
+  "N_SPLIT_REPEATS": 5,
+  "RAND_TEST_SIZE": 0.9,
+  "SVM_C": 100.0,
+  "SVM_GAMMA": "scale",
+  "WAVELET_FAMILY": "db4",
+  "WAVELET_LEVEL": 1,
+  "LL_RANK_SPATIAL_FRAC": 0.75,
+  "LL_RANK_SPECTRAL_MULT": 4,
+  "LL_RANK_CAP": 30,
+  "LL_SPATIAL_CAP_FRAC": 0.4,
+  "LL_NOISE_SHRINK_FACTOR": 0.5,
+  "LL_MIN_NOISE_FACTOR": 0.7,
+  "RANK_MIN_DETAIL": 12,
+  "RANK_MAX_DETAIL": 25,
+  "ALPHA_ADAPT": 1.5,
+  "SIGMA_REF_DETAIL": 0.05,
+  "HOOI_ITERS": 20,
+  "IMPULSE_MEDIAN_SIZE": 3,
+  "IMPULSE_DEV_THRESHOLD": 0.3,
+  "IMPULSE_FRACTION_THRESHOLD": 0.02,
+  "USE_DESTRIPE_DEFAULT": true,
+  "DESTRIPE_WAVELET": "db4",
+  "DESTRIPE_LEVEL": 4,
+  "DESTRIPE_SIGMA": 4.0,
+  "DESTRIPE_GATE_WINDOW": 15,
+  "DESTRIPE_GATE_ABS": 0.012,
+  "DESTRIPE_GATE_RATIO": 2.0,
+  "DESTRIPE_DIRECTION": "auto",
+  "DATASETS": {
+    "IndianPines": {
+      "cube": "Indian_pines_corrected.mat",
+      "gt": "Indian_pines_gt.mat",
+      "cube_key": "indian_pines_corrected",
+      "gt_key": "indian_pines_gt"
+    },
+    "Salinas": {
+      "cube": "Salinas_corrected.mat",
+      "gt": "Salinas_gt.mat",
+      "cube_key": "salinas_corrected",
+      "gt_key": "salinas_gt"
+    },
+    "PaviaU": {
+      "cube": "PaviaU.mat",
+      "gt": "PaviaU_gt.mat",
+      "cube_key": "paviaU",
+      "gt_key": "paviaU_gt"
+    },
+    "Botswana": {
+      "cube": "Botswana.mat",
+      "gt": "Botswana_gt.mat",
+      "cube_key": "Botswana",
+      "gt_key": "Botswana_gt"
+    },
+    "Houston13": {
+      "cube": "Houston13.mat",
+      "gt": "Houston13_7gt.mat",
+      "cube_key": "Houston13",
+      "gt_key": "Houston13_7gt"
+    }
+  },
+  "BM_FORCE_BANDWISE": true,
+  "SENSITIVITY_GRID": {
+    "ALPHA_ADAPT": [
+      0.5,
+      1.0,
+      1.5,
+      2.5
+    ],
+    "RANK_MIN_DETAIL": [
+      8,
+      12,
+      16
+    ],
+    "RANK_MAX_DETAIL": [
+      20,
+      25,
+      30
+    ],
+    "LL_RANK_CAP": [
+      20,
+      30,
+      40
+    ],
+    "LL_SPATIAL_CAP_FRAC": [
+      0.3,
+      0.4,
+      0.55
+    ]
+  },
+  "NOISE_IMPLEMENTATION": {
+    "order": "gaussian -> impulse -> stripe -> clip to [0, 1]",
+    "gaussian": "additive i.i.d. N(0, sigma^2) on every voxel",
+    "impulse": "salt-and-pepper on a fraction `impulse` of all H*W*B voxels, drawn without replacement; half set to 0, half set to 1",
+    "stripe": "20% of bands drawn without replacement; in each chosen band, every column receives a constant offset drawn from N(0, 0.15^2) (vertical stripes)",
+    "rng": "numpy.random.default_rng([RANDOM_SEED, DS_INDEX[scene], SC_INDEX[scenario], rep])"
+  },
+  "PREPROCESSING": {
+    "orientation": "cube axes permuted so that the first two match the GT map",
+    "normalization": "cube-level min-max to [0, 1] (single global min and max per scene)",
+    "labels": "0 = unlabelled, excluded from training and testing"
+  },
+  "SPLIT_IMPLEMENTATION": {
+    "spatial": "25x25 block grid; round(10% of labelled blocks) drawn as training blocks; a block is added for any class absent from training; training blocks dilated by SPATIAL_BUFFER px (scipy binary_dilation, 3x3 cross); labelled pixels outside the dilated region form the test set; rng = default_rng(RANDOM_SEED + 1000 + r)",
+    "random": "stratified train_test_split of labelled pixels, test_size = RAND_TEST_SIZE, random_state = RANDOM_SEED + r",
+    "classifier": "StandardScaler fitted on training pixels only; SVC(kernel='rbf', C=SVM_C, gamma=SVM_GAMMA)"
+  }
+}

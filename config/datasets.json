@@ -1,0 +1,139 @@
+{
+  "IndianPines": {
+    "cube_file": "Indian_pines_corrected.mat",
+    "gt_file": "Indian_pines_gt.mat",
+    "cube_md5": "66dbc9f4a9b7c9b1445f60a87b505101",
+    "gt_md5": "9414943dac1d80faaa9165c8b460510c",
+    "shape_HWB": [
+      145,
+      145,
+      200
+    ],
+    "n_classes": 16,
+    "n_labelled": 10249,
+    "class_counts": {
+      "1": 46,
+      "2": 1428,
+      "3": 830,
+      "4": 237,
+      "5": 483,
+      "6": 730,
+      "7": 28,
+      "8": 478,
+      "9": 20,
+      "10": 972,
+      "11": 2455,
+      "12": 593,
+      "13": 205,
+      "14": 1265,
+      "15": 386,
+      "16": 93
+    }
+  },
+  "Salinas": {
+    "cube_file": "Salinas_corrected.mat",
+    "gt_file": "Salinas_gt.mat",
+    "cube_md5": "485d8802f4a6b4ebc0767d48dd0da06b",
+    "gt_md5": "7b8da653a61bb0271b27b37fb926390f",
+    "shape_HWB": [
+      512,
+      217,
+      204
+    ],
+    "n_classes": 16,
+    "n_labelled": 54129,
+    "class_counts": {
+      "1": 2009,
+      "2": 3726,
+      "3": 1976,
+      "4": 1394,
+      "5": 2678,
+      "6": 3959,
+      "7": 3579,
+      "8": 11271,
+      "9": 6203,
+      "10": 3278,
+      "11": 1068,
+      "12": 1927,
+      "13": 916,
+      "14": 1070,
+      "15": 7268,
+      "16": 1807
+    }
+  },
+  "PaviaU": {
+    "cube_file": "PaviaU.mat",
+    "gt_file": "PaviaU_gt.mat",
+    "cube_md5": "165a3c7488995f54a19add47c7eed4cd",
+    "gt_md5": "b8c3ba44b077c26e24220463aa855bd3",
+    "shape_HWB": [
+      610,
+      340,
+      103
+    ],
+    "n_classes": 9,
+    "n_labelled": 42776,
+    "class_counts": {
+      "1": 6631,
+      "2": 18649,
+      "3": 2099,
+      "4": 3064,
+      "5": 1345,
+      "6": 5029,
+      "7": 1330,
+      "8": 3682,
+      "9": 947
+    }
+  },
+  "Botswana": {
+    "cube_file": "Botswana.mat",
+    "gt_file": "Botswana_gt.mat",
+    "cube_md5": "f2383744c7f355df0268c07b6b61b1d8",
+    "gt_md5": "9d9f6e6bc03add2fcd61b5f50b49586b",
+    "shape_HWB": [
+      1476,
+      256,
+      145
+    ],
+    "n_classes": 14,
+    "n_labelled": 3248,
+    "class_counts": {
+      "1": 270,
+      "2": 101,
+      "3": 251,
+      "4": 215,
+      "5": 269,
+      "6": 269,
+      "7": 259,
+      "8": 203,
+      "9": 314,
+      "10": 248,
+      "11": 305,
+      "12": 181,
+      "13": 268,
+      "14": 95
+    }
+  },
+  "Houston13": {
+    "cube_file": "Houston13.mat",
+    "gt_file": "Houston13_7gt.mat",
+    "cube_md5": "18b2ea2da62c87b1941f546bc1499c3a",
+    "gt_md5": "22ff92614a6e0e794e1c66816ec253c8",
+    "shape_HWB": [
+      210,
+      954,
+      48
+    ],
+    "n_classes": 7,
+    "n_labelled": 2530,
+    "class_counts": {
+      "1": 345,
+      "2": 365,
+      "3": 365,
+      "4": 285,
+      "5": 319,
+      "6": 408,
+      "7": 443
+    }
+  }
+}

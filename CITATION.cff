@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "MWT-HSI: A Training-Free Wavelet-Tucker Baseline for Hyperspectral Image Denoising under Leakage-Aware Evaluation"
+type: software
+authors:
+  - family-names: "Atılgan"
+    given-names: "Cem"
+    orcid: "https://orcid.org/0000-0001-7226-0811"
+    affiliation: "Kırklareli University"
+license: MIT
+version: "1.0.0"
+date-released: "2026-12-29"
